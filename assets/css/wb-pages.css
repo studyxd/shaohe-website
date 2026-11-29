@@ -1186,5 +1186,20 @@
   padding-top: clamp(20px, 3vw, 34px);
 }
 .product-page .psec__label { letter-spacing: 0.04em; }
+
+/* Product copy uses the document headings and paragraph order. */
 .product-page .psec { padding-top: clamp(60px, 7vw, 104px); }
-.product-page :is(#matrix, #loop) { padding-top: clamp(12px, 2vw, 28px); }
+.product-page main > .psec:nth-child(2) { padding-top: clamp(12px, 2vw, 28px); }
+.product-page .psec__title,
+.product-page .expert-heading { font-weight: 600; }
+.product-page .expert-heading {
+  color: var(--brand-deep);
+  font-size: var(--f-h4);
+}
+.product-page .hold__item { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.product-page .hold__body { grid-column: auto; }
+.product-page .loop__step { grid-template-rows: auto 1fr; }
+.expert-list { font-size: var(--f-sm); line-height: 1.8; }
+@media (max-width: 650px) {
+  .product-page .hold__item { grid-template-columns: 1fr; }
+}
