@@ -50,11 +50,21 @@
   padding: 28px;
   min-height: 380px;
   border-radius: var(--r-lg);
-  background: var(--c-0);
-  border: 1px solid var(--c-200);
-  transition: border-color var(--t-base) var(--ease), background var(--t-base) var(--ease);
+  background: linear-gradient(155deg, var(--brand-soft), var(--c-0) 72%);
+  border: 1px solid color-mix(in srgb, var(--brand-deep) 34%, var(--c-200));
+  box-shadow: 0 5px 18px rgba(24, 57, 43, .07);
+  transition: border-color var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
 }
-.prod:hover { border-color: var(--c-300); }
+.prod:focus-visible {
+  outline: 2px solid var(--brand-deep);
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .prod:hover {
+    border-color: var(--brand-deep);
+    box-shadow: 0 8px 24px rgba(24, 57, 43, .13);
+  }
+}
 
 .prod__top {
   display: flex;
@@ -76,7 +86,8 @@
 .prod__tag {
   margin-left: auto;
   font-size: var(--f-mini);
-  color: var(--c-400);
+  color: var(--c-700);
+  background: var(--brand-soft);
   padding: 4px 10px;
   border-radius: var(--r-pill);
   border: 1px solid var(--c-200);
@@ -126,12 +137,19 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  padding: 7px 12px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--brand-deep) 75%, #000);
   font-size: var(--f-xs);
   font-weight: 500;
-  color: var(--c-900);
+  color: #fff;
+  white-space: nowrap;
 }
-.prod__go svg { transition: transform var(--t-base) var(--ease); }
-.prod:hover .prod__go svg { transform: translateX(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .prod__go svg { transition: transform var(--t-base) var(--ease); }
+  .prod:hover .prod__go svg,
+  .prod:focus-visible .prod__go svg { transform: translateX(3px); }
+}
 .prod__meta { margin-left: auto; font-size: var(--f-mini); color: var(--c-400); }
 
 @media (max-width: 900px) {
@@ -909,24 +927,3 @@
 }
 .field__textarea::placeholder { color: var(--c-300); }
 .feedback-form { max-width: none; margin-inline: 0; }
-
-/* A gentle green glow makes the homepage cards feel interactive. */
-.home__grid .prod {
-  transition: border-color 320ms ease, box-shadow 320ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .home__grid .prod:hover {
-    border-color: rgba(45, 183, 139, .58);
-    box-shadow: 0 0 0 1px rgba(55, 199, 151, .08),
-                0 0 26px rgba(55, 199, 151, .13),
-                inset 0 0 20px rgba(55, 199, 151, .035);
-  }
-}
-.home__grid .prod:focus-visible {
-  outline: 2px solid rgba(45, 183, 139, .65);
-  outline-offset: 4px;
-  box-shadow: 0 0 26px rgba(55, 199, 151, .13);
-}
-@media (prefers-reduced-motion: reduce) {
-  .home__grid .prod { transition: none; }
-}
