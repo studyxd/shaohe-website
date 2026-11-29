@@ -1347,3 +1347,30 @@
   letter-spacing: .035em;
   text-wrap: balance;
 }
+
+.product-page .closing--statement .closing__inner {
+  gap: clamp(22px, 2.6vw, 34px);
+  padding-block: clamp(20px, 4vw, 54px);
+}
+.product-page .closing--statement .closing__title {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.closing--statement .closing__lead {
+  color: #344741;
+  font-size: clamp(17px, 1.6vw, 22px);
+  font-weight: 400;
+  letter-spacing: .055em;
+}
+.product-page .closing--statement .closing__accent {
+  color: #007862;
+  font-size: clamp(30px, 2.9vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .075em;
+}
+.product-page .closing--statement .closing__desc {
+  color: #536460;
+  line-height: 1.8;
+}
