@@ -226,7 +226,8 @@
 }
 @media (min-width: 1100px) {
   .product-page > main,
-  .product-page > .recruit { padding-inline-start: 196px; }
+  .product-page > .recruit,
+  .product-page > .footer { padding-inline-start: 196px; }
 }
 @media (max-width: 1099px) {
   .product-page { --product-toc-height: 48px; }
