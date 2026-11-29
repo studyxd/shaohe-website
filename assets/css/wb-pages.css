@@ -1203,3 +1203,22 @@
 @media (max-width: 650px) {
   .product-page .hold__item { grid-template-columns: 1fr; }
 }
+
+/* 标题中的关键术语 */
+.title-accent {
+  color: #79500c;
+  padding-inline: .16em;
+  border-radius: .2em;
+  background: linear-gradient(transparent 36%, #fae3a3 36%, #f6d17c 93%, transparent 93%) left center / 100% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].in .title-accent {
+    animation: title-accent-reveal 640ms var(--ease) 150ms both;
+  }
+}
+@keyframes title-accent-reveal {
+  from { background-size: 0 100%; }
+  to { background-size: 100% 100%; }
+}
