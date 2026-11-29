@@ -1182,6 +1182,7 @@
 
 /* 产品页阅读版式 */
 .product-page {
+  --f-h4: 16px;
   --product-rule: #e2e9e4;
   --product-surface: #f7faf7;
   --product-gold: #b49a66;
@@ -1189,7 +1190,16 @@
 .product-page .phero {
   background: radial-gradient(ellipse at 50% 0, var(--brand-soft), transparent 68%);
 }
-.product-page .phero__title .l2 { color: var(--brand-deep); }
+.product-page .phero__title {
+  font-size: clamp(24px, 2.7vw, 38px);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+.product-page .phero__title strong { font-weight: 600; }
+.product-page .phero__title .l2 {
+  margin-top: .22em;
+  color: var(--brand-deep);
+}
 .product-page .phero__desc {
   max-width: 42em;
   color: var(--c-500);
@@ -1206,14 +1216,15 @@
 }
 .product-page .psec__title {
   max-width: 28em;
-  font-size: clamp(23px, 2.55vw, 36px);
+  font-size: clamp(21px, 2.1vw, 29px);
   font-weight: 500;
   line-height: 1.35;
   text-wrap: balance;
 }
 .product-page .keep-together { white-space: nowrap; }
-.product-page .closing__title {
-  font-size: clamp(24px, 2.7vw, 38px);
+.product-page .closing__title,
+.product-page .recruit__title {
+  font-size: clamp(22px, 2.2vw, 30px);
   text-wrap: balance;
 }
 .product-page .psec__desc {
@@ -1225,6 +1236,7 @@
   font-size: var(--f-sm);
   font-weight: 600;
 }
+.product-page .mrow__cat { font-size: var(--f-h4); }
 .product-page .hold__item { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .product-page .hold__body { grid-column: auto; }
 .product-page .loop__step { grid-template-rows: auto 1fr; }
