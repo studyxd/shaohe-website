@@ -1180,42 +1180,118 @@
   }
 }
 
-/* 阅读章节由细分隔线组织，保留内容区的既有边距。 */
-.product-page .psec > .container > :is(.psec__head, .pstatement, .matrix__head) {
-  border-top: 1px solid var(--c-200);
-  padding-top: clamp(20px, 3vw, 34px);
+/* 产品页阅读版式 */
+.product-page {
+  --product-rule: #e2e9e4;
+  --product-surface: #f7faf7;
+  --product-gold: #b49a66;
 }
-.product-page .psec__label { letter-spacing: 0.04em; }
-
-/* Product copy uses the document headings and paragraph order. */
-.product-page .psec { padding-top: clamp(60px, 7vw, 104px); }
+.product-page .phero {
+  background: radial-gradient(ellipse at 50% 0, var(--brand-soft), transparent 68%);
+}
+.product-page .phero__title .l2 { color: var(--brand-deep); }
+.product-page .phero__desc {
+  max-width: 42em;
+  color: var(--c-500);
+  font-weight: 400;
+  text-wrap: pretty;
+}
+.product-page .psec { padding-top: clamp(52px, 6vw, 88px); }
 .product-page main > .psec:nth-child(2) { padding-top: clamp(12px, 2vw, 28px); }
-.product-page .psec__title,
-.product-page .expert-heading { font-weight: 600; }
+.product-page .psec > .container > .psec__head {
+  border-top: 1px solid var(--product-rule);
+  padding-top: clamp(18px, 2.6vw, 32px);
+  margin-bottom: clamp(18px, 2.6vw, 32px);
+  max-width: none;
+}
+.product-page .psec__title {
+  max-width: 28em;
+  font-size: clamp(23px, 2.55vw, 36px);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.product-page .keep-together { white-space: nowrap; }
+.product-page .closing__title {
+  font-size: clamp(24px, 2.7vw, 38px);
+  text-wrap: balance;
+}
+.product-page .psec__desc {
+  font-size: var(--f-sm);
+  font-weight: 400;
+}
 .product-page .expert-heading {
   color: var(--brand-deep);
-  font-size: var(--f-h4);
+  font-size: var(--f-sm);
+  font-weight: 600;
 }
 .product-page .hold__item { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .product-page .hold__body { grid-column: auto; }
 .product-page .loop__step { grid-template-rows: auto 1fr; }
 .expert-list { font-size: var(--f-sm); line-height: 1.8; }
-@media (max-width: 650px) {
-  .product-page .hold__item { grid-template-columns: 1fr; }
-}
 
-/* 标题中的关键术语 */
-.title-accent {
-  background: linear-gradient(#b49b70, #b49b70) left bottom / 100% 1px no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+.product-page #matrix > .container > .psec__head {
+  background: var(--product-surface);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  border: 1px solid var(--product-rule);
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding: clamp(18px, 3vw, 36px);
+}
+.product-page .matrix {
+  background: var(--product-surface);
+  border: 1px solid var(--product-rule);
+  border-top: 0;
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  gap: 12px;
+  padding: 0 clamp(18px, 3vw, 36px) clamp(18px, 3vw, 36px);
+}
+.product-page .mrow { background: var(--c-0); }
+.product-page .mrow:nth-child(-n+2) {
+  background: var(--brand-soft);
+  border-color: var(--brand-line);
+}
+.product-page .chain { border-inline-start-width: 1px; }
+
+.psec--featured .psec__title::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-bottom: 12px;
+  background: var(--product-gold);
+  transform-origin: left;
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal].in .title-accent {
-    animation: title-accent-reveal 440ms var(--ease) 120ms both;
+  .psec--featured .psec__head.in .psec__title::before {
+    animation: product-heading-rule 420ms var(--ease) both;
   }
 }
-@keyframes title-accent-reveal {
-  from { background-size: 40% 1px; }
-  to { background-size: 100% 1px; }
+@keyframes product-heading-rule {
+  from { opacity: .35; transform: scaleX(.6); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@media (min-width: 1100px) {
+  .product-page .product-toc {
+    border: 0;
+    border-inline-start: 1px solid var(--product-rule);
+    border-radius: 0;
+    padding-block: 6px;
+  }
+}
+@media (min-width: 1280px) {
+  .product-page :is(#hold, #task, #method) > .container {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 2.2fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+  }
+  .product-page :is(#hold, #task, #method) .psec__head {
+    margin-bottom: 0;
+    padding-top: 18px;
+  }
+}
+@media (max-width: 650px) {
+  .product-page .hold__item { grid-template-columns: 1fr; }
 }
