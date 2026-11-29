@@ -1207,21 +1207,23 @@
   text-wrap: pretty;
 }
 .phero__wordmark {
-  width: min(100%, max(258px, var(--wordmark-width)));
-  aspect-ratio: var(--wordmark-ratio);
-  background-color: #24354e;
-  mask: var(--wordmark-image) center / contain no-repeat;
-  mask-mode: alpha;
+  display: inline-flex;
+  align-items: center;
+  gap: .09em;
+  color: #24354e;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: min(96px, 14vw);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  white-space: nowrap;
 }
-.phero__wordmark--smart {
-  --wordmark-width: min(38vw, 460px);
-  --wordmark-ratio: 600 / 194;
-  --wordmark-image: url("../img/smart-wordmark.webp");
-}
-.phero__wordmark--growing {
-  --wordmark-width: min(44vw, 530px);
-  --wordmark-ratio: 960 / 301;
-  --wordmark-image: url("../img/growing-wordmark.webp");
+.phero__wordmark-brand {
+  flex: none;
+  height: .76em;
+  aspect-ratio: 811 / 389;
+  background-color: currentColor;
+  mask: url("../img/shaohe-wordmark.webp") center / contain no-repeat;
 }
 .product-page main > :is(.psec, .closing) { padding-top: clamp(60px, 8vw, 116px); }
 .product-page main > .psec:nth-child(2) { padding-top: clamp(24px, 3vw, 44px); }
