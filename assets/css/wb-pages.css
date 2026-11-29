@@ -1040,62 +1040,101 @@
 .why__item:last-child { background: var(--brand-soft); }
 .why__item:last-child .tag { background: var(--c-0); }
 
-/* Smart · 专家矩阵与 FDE 方法论 */
+/* Smart · 专家目录 */
 .matrix__head {
-  align-items: center;
-  padding: clamp(18px, 3vw, 36px);
-  border: 0;
-  border-radius: var(--r-lg);
-  background: #143b33;
-  color: #fff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  padding: 0 0 24px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--brand-line);
 }
-.matrix__label { color: inherit; font-weight: 500; }
-.matrix__count { color: inherit; flex-wrap: wrap; align-items: baseline; }
-.matrix__count em {
-  font-size: clamp(36px, 4.5vw, 64px);
-  line-height: 1;
-  color: #b7f5d9;
+.matrix__title {
+  margin-block: 8px 12px;
+  color: var(--c-900);
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1.18;
+  font-weight: 500;
 }
-.matrix { gap: 0; }
-.mrow {
-  border-color: transparent;
-  border-bottom-color: var(--c-200);
-  padding-inline: clamp(12px, 2vw, 24px);
-}
-.mrow__cat i {
+.matrix__head p { max-width: 32em; font-size: var(--f-sm); }
+.matrix__count {
+  display: grid;
+  gap: 4px;
+  padding-inline-start: clamp(18px, 4vw, 56px);
+  border-inline-start: 1px solid var(--brand-line);
   color: var(--brand-deep);
-  background: var(--brand-soft);
-  padding: 2px 7px;
-  border-radius: var(--r-pill);
 }
+.matrix__count em {
+  color: inherit;
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: 0.93;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+}
+.matrix { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.mrow {
+  grid-column: span 2;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-content: start;
+  padding: clamp(14px, 2vw, 24px);
+}
+.mrow:nth-child(-n+2) { grid-column: span 3; background: var(--brand-soft); border-color: var(--brand-line); }
+.mrow__cat { justify-content: space-between; }
+.mrow__cat i { color: var(--brand-deep); }
 .mrow__colon, .mtag-sep { display: none; }
-.mtag { max-width: 100%; }
+.mtag { max-width: 100%; white-space: normal; }
+.mrow:nth-child(-n+2) .mtag { background: var(--c-0); }
+@media (max-width: 620px) {
+  .matrix__head { grid-template-columns: 1fr; gap: 18px; }
+  .matrix__count { grid-auto-flow: column; justify-content: start; align-items: end; gap: 12px; }
+  .matrix { grid-template-columns: 1fr; }
+  .mrow, .mrow:nth-child(-n+2) { grid-column: auto; }
+}
 
 .chains { gap: 16px; }
 .chain { border-inline-start: 4px solid var(--brand-line); }
 .chain__no { color: var(--brand-deep); }
 
-/* Growing · 巡检流程、任务分发与增长能力 */
+/* Growing · 巡检到回查 */
 .loop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--c-200);
   border-radius: var(--r-lg);
-  padding: clamp(12px, 2.4vw, 24px);
-  background: var(--brand-soft);
 }
-.loop__step { background: var(--c-0); }
-.loop__step:last-child { border-color: var(--brand); }
+.loop__step {
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  padding: clamp(18px, 2.3vw, 32px);
+  border-color: transparent;
+  border-radius: 0;
+}
+.loop__step + .loop__step { border-inline-start-color: var(--c-200); }
+.loop__step:first-child { border-radius: var(--r-lg) 0 0 var(--r-lg); }
+.loop__step:last-child { border-radius: 0 var(--r-lg) var(--r-lg) 0; background: var(--brand-soft); }
 .loop__top { display: grid; justify-items: start; }
 .loop__no {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--brand-soft);
+  font-size: 24px;
+  line-height: 1;
   color: var(--brand-deep);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
-.loop__arrow { color: var(--brand-deep); pointer-events: none; }
+.loop__result {
+  border-top: 1px solid var(--brand-line);
+  padding-top: 12px;
+  color: var(--brand-deep);
+  font-size: var(--f-xs);
+  font-weight: 500;
+}
 @media (max-width: 900px) {
-  .loop__step { flex: none; }
+  .loop { grid-template-columns: 1fr; }
+  .loop__step + .loop__step { border-inline-start-color: transparent; border-top-color: var(--c-200); }
+  .loop__step:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .loop__step:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); }
 }
 
 #task .cards-3 { grid-template-columns: 1fr; gap: 0; }
@@ -1140,3 +1179,12 @@
     border-color: var(--brand-deep);
   }
 }
+
+/* 阅读章节由细分隔线组织，保留内容区的既有边距。 */
+.product-page .psec > .container > :is(.psec__head, .pstatement, .matrix__head) {
+  border-top: 1px solid var(--c-200);
+  padding-top: clamp(20px, 3vw, 34px);
+}
+.product-page .psec__label { letter-spacing: 0.04em; }
+.product-page .psec { padding-top: clamp(60px, 7vw, 104px); }
+.product-page :is(#matrix, #loop) { padding-top: clamp(12px, 2vw, 28px); }
