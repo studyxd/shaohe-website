@@ -1323,17 +1323,33 @@
   font-weight: 500;
   font-display: swap;
 }
+.closing--smart .closing__inner {
+  gap: 16px;
+  padding: clamp(38px, 6vw, 80px) clamp(16px, 4vw, 56px);
+  border: 1px solid #d0e9df;
+  border-radius: var(--r-lg);
+  background: radial-gradient(ellipse at 50% 0, #e1f4eb, transparent 78%), #f5faf7;
+}
+.closing--smart .closing__inner::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  margin-bottom: 4px;
+  background: #69a997;
+}
 .product-page .closing--smart .closing__title {
   font-family: "Smart Summary Serif", "Songti SC", "Noto Serif SC", "SimSun", serif;
   font-size: clamp(23px, 2.25vw, 32px);
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: .035em;
-  color: #20352e;
+  color: #254c40;
 }
 .closing--smart strong { font-weight: inherit; }
+.closing--smart .closing__emphasis { color: #007960; }
 .closing--smart .closing__desc {
   font-size: var(--f-sm);
   font-weight: 400;
   letter-spacing: .025em;
+  color: #487166;
 }
