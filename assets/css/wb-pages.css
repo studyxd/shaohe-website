@@ -1183,6 +1183,7 @@
 /* 产品页阅读版式 */
 .product-page {
   --f-h4: 16px;
+  --product-ink: #24354e;
   --product-rule: #e2e9e4;
   --product-surface: #f7faf7;
   --product-gold: #b49a66;
@@ -1210,7 +1211,7 @@
   display: inline-flex;
   align-items: center;
   gap: .09em;
-  color: #24354e;
+  color: var(--product-ink);
   font-family: Arial, Helvetica, sans-serif;
   font-size: min(96px, 14vw);
   font-weight: 700;
@@ -1341,47 +1342,30 @@
 }
 
 .product-page .closing__inner {
-  gap: 14px;
-  padding-block: clamp(18px, 3vw, 42px);
-}
-.product-page .closing__title {
-  font-size: clamp(23px, 2.3vw, 32px);
-  font-weight: 550;
-  line-height: 1.45;
-  letter-spacing: .025em;
-  color: #22332d;
-  text-wrap: balance;
-}
-.product-page .closing__inner strong { font-weight: inherit; }
-.product-page .closing__accent { color: var(--brand-deep); }
-.product-page .closing__desc {
-  font-size: var(--f-sm);
-  font-weight: 400;
-  letter-spacing: .035em;
-  text-wrap: balance;
-}
-
-.product-page .closing--statement .closing__inner {
   gap: 16px;
   padding-block: clamp(24px, 4vw, 56px);
 }
-.product-page .closing--statement .closing__title {
-  font-size: min(34px, 6vw);
+.product-page .closing__title {
+  font-size: min(34px, 5.3vw);
   font-weight: 500;
   letter-spacing: .035em;
   line-height: 1.35;
   white-space: nowrap;
-  color: #243732;
+  color: var(--product-ink);
 }
-.product-page .closing--statement .closing__accent { color: #00715d; }
-.product-page .closing--statement .closing__desc {
-  color: #536460;
+.product-page .closing__inner strong { font-weight: inherit; }
+.product-page .closing__desc {
+  font-size: var(--f-sm);
+  font-weight: 400;
+  letter-spacing: .035em;
+  color: #526275;
   line-height: 1.8;
+  text-wrap: balance;
 }
-.closing--statement .closing__desc::before {
+.product-page .closing__desc::before {
   content: "";
   display: block;
   width: 24px;
   margin: 0 auto 12px;
-  border-top: 1px solid #a4bdb4;
+  border-top: 1px solid #aab6c4;
 }
