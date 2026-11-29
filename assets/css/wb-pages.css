@@ -180,6 +180,85 @@
    产品页
    ========================================================================= */
 
+/* 产品页目录 */
+.product-toc {
+  position: fixed;
+  z-index: 91;
+  top: calc(var(--nav-h) + 36px);
+  left: 24px;
+  width: 160px;
+  max-height: calc(100dvh - var(--nav-h) - 56px);
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid var(--c-200);
+  border-radius: var(--r-lg);
+  background: var(--c-0);
+}
+.product-toc__heading {
+  margin: 4px 8px 8px;
+  color: var(--c-900);
+  font-size: var(--f-sm);
+  font-weight: 500;
+}
+.product-toc__links a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  color: var(--c-500);
+  font-size: var(--f-xs);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.product-toc__links a:hover { background: var(--c-50); }
+.product-toc__links a[aria-current="location"] {
+  background: var(--brand-soft);
+  color: var(--c-900);
+  box-shadow: inset 2px 0 var(--brand-deep);
+  font-weight: 500;
+}
+.product-toc__links a:focus-visible { outline-offset: -2px; }
+.product-toc__progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: 8px;
+  accent-color: var(--brand-deep);
+}
+@media (min-width: 1100px) {
+  .product-page > main,
+  .product-page > .recruit { padding-inline-start: 196px; }
+}
+@media (max-width: 1099px) {
+  .product-page { --product-toc-height: 48px; }
+  .product-toc {
+    inset: var(--nav-h) 0 auto;
+    width: 100%;
+    height: var(--product-toc-height);
+    max-height: none;
+    padding: 2px 0 0;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .product-toc__heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .product-toc__links {
+    display: flex;
+    gap: 4px;
+    padding: 4px var(--pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .product-toc__progress { margin: 0; }
+  .product-page > main { padding-top: var(--product-toc-height); }
+  .product-page section[id] { scroll-margin-top: var(--product-toc-height); }
+}
+
 /* 首屏（WorkBuddy hero：153px 上间距，居中） */
 .phero {
   padding-top: calc(var(--nav-h) + clamp(56px, 9vw, 128px));

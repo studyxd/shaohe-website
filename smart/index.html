@@ -10,9 +10,9 @@
 <link rel="stylesheet" href="../assets/css/wb-tokens.css">
 <link rel="stylesheet" href="../assets/css/wb-base.css">
 <link rel="stylesheet" href="../assets/css/wb-components.css">
-<link rel="stylesheet" href="../assets/css/wb-pages.css">
+<link rel="stylesheet" href="../assets/css/wb-pages.css?v=product-toc-1">
 </head>
-<body data-accent="jade">
+<body class="product-page" data-accent="jade">
 <header class="nav">
   <div class="nav__inner">
     <a class="logo" href="../"><img src="../assets/img/logo-mark.png" alt="" width="512" height="512">勺禾</a>
@@ -32,7 +32,21 @@
   <a href="../growing/">勺禾Growing</a>
   <a href="#recruit">试点招募</a>
 </nav>
-<main><section class="phero">
+<nav class="product-toc" aria-label="产品页目录">
+  <div class="product-toc__heading">页面目录</div>
+  <ol class="product-toc__links">
+    <li><a href="#overview" aria-current="location">产品概览</a></li>
+    <li><a href="#sovereignty">AI 资产主权</a></li>
+    <li><a href="#hold">掌握 AI 主权</a></li>
+    <li><a href="#why">核心优势</a></li>
+    <li><a href="#matrix">数字员工</a></li>
+    <li><a href="#method">3C FDE 方法论</a></li>
+    <li><a href="#summary">产品总结</a></li>
+    <li><a href="#recruit">试点招募</a></li>
+  </ol>
+  <progress class="product-toc__progress" value="0" max="100" aria-label="浏览进度"></progress>
+</nav>
+<main><section class="phero" id="overview">
   <div class="container">
     <div class="phero__inner">
       <div class="phero__meta" data-reveal>勺禾Smart · 企业级 AI 中台基座</div>
@@ -172,7 +186,7 @@
         <div class="chain__right"><p class="chain__body">拆&quot;人的一天&quot;，把一类任务系统性交给 AI 完成，AI 是搭档不是系统——回答&quot;这件事由谁来做&quot;。</p><span class="chain__ask">这件事由谁来做</span></div>
       </article>
     </div>
-  </div></section><section class="closing"><div class="container">
+  </div></section><section class="closing" id="summary"><div class="container">
     <div class="closing__inner">
       <h2 class="closing__title" data-reveal>让<em class="em">AI</em>能力<em class="em">成为真正</em>企业资产</h2>
       <p class="closing__desc" data-reveal style="--d:50ms">助力中国餐饮企业掌握<em class="em">AI</em>时代数字主权</p>
@@ -238,6 +252,6 @@
   <div class="footer__wordmark" aria-hidden="true"><span>SPOON GROWING</span></div>
 </footer>
 <button class="to-top" aria-label="返回顶部"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
-<script src="../assets/js/wb.js" defer></script>
+<script src="../assets/js/wb.js?v=product-toc-1" defer></script>
 </body>
 </html>

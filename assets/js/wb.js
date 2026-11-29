@@ -165,18 +165,58 @@
   const anchors = () => {
     document.addEventListener("click", (e) => {
       const a = e.target.closest('a[href^="#"]');
-      if (!a) return;
+      if (!a || a.closest(".product-toc")) return;
       const id = a.getAttribute("href");
       if (!/^#[A-Za-z][\w-]*$/.test(id)) return;
       const el = document.getElementById(id.slice(1));
       if (!el) return;
       e.preventDefault();
       const offset = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 64) + 16;
-      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: reduce.matches ? "auto" : "smooth" });
+      const sectionOffset = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset - sectionOffset, behavior: reduce.matches ? "auto" : "smooth" });
     });
   };
 
-  const boot = () => { reveal(); nav(); counters(); forms(); anchors(); };
+  const productToc = () => {
+    const toc = $(".product-toc");
+    if (!toc) return;
+    const links = $(".product-toc__links", toc);
+    const progress = $(".product-toc__progress", toc);
+    const sections = $$("a", links).map((link) => ({
+      link, section: document.getElementById(link.hash.slice(1))
+    }));
+    let current = sections[0];
+    const compact = matchMedia("(max-width: 1099px)");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const headerBottom = Math.max($(".nav").getBoundingClientRect().bottom,
+        compact.matches ? toc.getBoundingClientRect().bottom : 0);
+      const threshold = headerBottom + Math.min(80, window.innerHeight * 0.12);
+      const next = sections.findLast(({ section }) => section.getBoundingClientRect().top <= threshold) || sections[0];
+      if (next !== current) {
+        current?.link.removeAttribute("aria-current");
+        next.link.setAttribute("aria-current", "location");
+        current = next;
+        if (links.scrollWidth > links.clientWidth) {
+          const item = next.link.getBoundingClientRect();
+          const row = links.getBoundingClientRect();
+          if (item.left < row.left || item.right > row.right) {
+            links.scrollLeft += item.left - row.left - (row.width - item.width) / 2;
+          }
+        }
+      }
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      progress.value = distance > 0 ? Math.round(100 * window.scrollY / distance) : 0;
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    addEventListener("load", schedule);
+    update();
+  };
+
+  const boot = () => { reveal(); nav(); counters(); forms(); anchors(); productToc(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
