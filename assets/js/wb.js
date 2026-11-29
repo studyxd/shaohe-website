@@ -82,25 +82,82 @@
     els.forEach((e) => io.observe(e));
   };
 
-  /* 4. 表单 */
+  /* 4. 表单：由 FormSubmit 转发到收件邮箱，接口确认后才提示提交成功。 */
   const forms = () => {
     $$(".form").forEach((form) => {
-      form.addEventListener("submit", (ev) => {
+      const button = form.querySelector("button[type=submit]");
+      const status = form.querySelector(".form__ok");
+      const originalText = button ? button.textContent : "提交";
+      let sending = false;
+      let submitted = false;
+      const showStatus = (message, error = false) => {
+        if (!status) return;
+        status.textContent = message;
+        status.style.display = "inline-flex";
+        status.style.color = error ? "#b42318" : "";
+        status.setAttribute("role", error ? "alert" : "status");
+      };
+      form.addEventListener("submit", async (ev) => {
         ev.preventDefault();
-        const req = $$("input[type=text], input[type=tel]", form);
+        if (sending || submitted) return;
+        const required = $$("input[type=text], input[type=tel], textarea", form);
         let bad = null;
-        req.forEach((i) => {
-          const empty = !i.value.trim();
-          i.style.borderColor = empty ? "#e56" : "";
-          if (empty && !bad) bad = i;
+        required.forEach((input) => {
+          const empty = !input.value.trim();
+          input.style.borderColor = empty ? "#e56" : "";
+          input.setAttribute("aria-invalid", String(empty));
+          if (empty && !bad) bad = input;
         });
-        if (bad) { bad.focus(); return; }
-        form.classList.add("sent");
-        const b = form.querySelector("button[type=submit]");
-        if (b) { b.disabled = true; b.style.opacity = "0.5"; }
+        if (bad) {
+          showStatus("请填写完整后再提交。", true);
+          bad.focus();
+          return;
+        }
+        const names = { brand: "品牌名称", contact: "联系人或联系方式", stores: "在营门店数", phone: "联系电话", platform: "入驻外卖平台", type: "反馈类型", content: "反馈内容" };
+        const payload = {};
+        new FormData(form).forEach((value, key) => {
+          const name = names[key] || key;
+          payload[name] = payload[name] ? payload[name] + "、" + String(value).trim() : String(value).trim();
+        });
+        payload["来源页面"] = window.location.href;
+        payload["页面标题"] = document.title;
+        payload._subject = "勺禾官网｜" + (form.classList.contains("feedback-form") ? "建议反馈" : "试点咨询") + "｜" + (payload["品牌名称"] || "新留言");
+        payload._template = "table";
+        sending = true;
+        form.setAttribute("aria-busy", "true");
+        if (button) { button.disabled = true; button.textContent = "正在提交…"; }
+        showStatus("正在发送，请稍候…");
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 20000);
+        try {
+          const response = await fetch("https://formsubmit.co/ajax/songxuan16@126.com", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          const result = await response.json();
+          if (!response.ok || !(result.success === true || result.success === "true")) throw new Error("Submission rejected");
+          submitted = true;
+          form.classList.add("sent");
+          showStatus("信息已提交，请勿重复提交。");
+          if (button) button.textContent = "已提交";
+        } catch (error) {
+          showStatus(error.name === "AbortError"
+            ? "提交超时，暂无法确认是否送达。您填写的内容已保留，可稍后重试或致电 15810649136。"
+            : "提交未成功，您填写的内容已保留。请稍后重试，或致电 15810649136。", true);
+          if (button) { button.disabled = false; button.textContent = originalText; }
+        } finally {
+          clearTimeout(timeout);
+          sending = false;
+          form.removeAttribute("aria-busy");
+        }
       });
-      $$("input", form).forEach((i) =>
-        i.addEventListener("input", () => { if (i.style.borderColor) i.style.borderColor = ""; }));
+      $$("input, textarea", form).forEach((input) =>
+        input.addEventListener("input", () => {
+          input.style.borderColor = "";
+          input.removeAttribute("aria-invalid");
+        }));
     });
   };
 
