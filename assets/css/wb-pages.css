@@ -265,33 +265,6 @@
   .product-page section[id] { scroll-margin-top: var(--product-toc-height); }
 }
 
-/* 产品内容卡片 */
-.product-page :is(
-  .asset, .hold__item, .why__item, .mrow, .chain,
-  .loop__step, .feat, .cap, .law__item, .law__flow
-) {
-  background-color: var(--c-0);
-  background-image: linear-gradient(145deg, var(--brand-soft), transparent 70%);
-  border-color: var(--brand-line);
-  box-shadow: 0 2px 8px rgba(24, 57, 43, .04);
-  transition:
-    opacity 0.6s var(--ease) var(--d, 0ms),
-    transform 0.6s var(--ease) var(--d, 0ms),
-    border-color var(--t-base) var(--ease),
-    background-color var(--t-base) var(--ease),
-    box-shadow var(--t-base) var(--ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  .product-page :is(
-    .asset, .hold__item, .why__item, .mrow, .chain,
-    .loop__step, .feat, .cap, .law__item, .law__flow
-  ):hover {
-    border-color: var(--brand-deep);
-    background-color: var(--brand-soft);
-    box-shadow: 0 6px 20px var(--brand-line);
-  }
-}
-
 /* 首屏（WorkBuddy hero：153px 上间距，居中） */
 .phero {
   padding-top: calc(var(--nav-h) + clamp(56px, 9vw, 128px));
@@ -1037,3 +1010,133 @@
 }
 .field__textarea::placeholder { color: var(--c-300); }
 .feedback-form { max-width: none; margin-inline: 0; }
+
+/* Smart · 资产总览、落地步骤与核心优势 */
+.assets .asset:first-child {
+  background: var(--brand-soft);
+  border-color: var(--brand-line);
+}
+@media (min-width: 901px) {
+  .assets { grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr)); }
+}
+.asset__kicker { color: var(--brand-deep); font-weight: 500; }
+
+.hold { grid-template-columns: 1fr; gap: 0; }
+.hold__item {
+  grid-template-columns: 2.5rem minmax(9rem, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 18px 12px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--c-200);
+}
+.hold__num { font-size: var(--f-sm); color: var(--brand-deep); }
+@media (max-width: 650px) {
+  .hold__item { grid-template-columns: 2rem minmax(0, 1fr); }
+  .hold__body { grid-column: 2; }
+}
+
+.why__item { border-top: 3px solid var(--brand-line); }
+.why__item:last-child { background: var(--brand-soft); }
+.why__item:last-child .tag { background: var(--c-0); }
+
+/* Smart · 专家矩阵与 FDE 方法论 */
+.matrix__head {
+  align-items: center;
+  padding: clamp(18px, 3vw, 36px);
+  border: 0;
+  border-radius: var(--r-lg);
+  background: #143b33;
+  color: #fff;
+}
+.matrix__label { color: inherit; font-weight: 500; }
+.matrix__count { color: inherit; flex-wrap: wrap; align-items: baseline; }
+.matrix__count em {
+  font-size: clamp(36px, 4.5vw, 64px);
+  line-height: 1;
+  color: #b7f5d9;
+}
+.matrix { gap: 0; }
+.mrow {
+  border-color: transparent;
+  border-bottom-color: var(--c-200);
+  padding-inline: clamp(12px, 2vw, 24px);
+}
+.mrow__cat i {
+  color: var(--brand-deep);
+  background: var(--brand-soft);
+  padding: 2px 7px;
+  border-radius: var(--r-pill);
+}
+.mrow__colon, .mtag-sep { display: none; }
+.mtag { max-width: 100%; }
+
+.chains { gap: 16px; }
+.chain { border-inline-start: 4px solid var(--brand-line); }
+.chain__no { color: var(--brand-deep); }
+
+/* Growing · 巡检流程、任务分发与增长能力 */
+.loop {
+  border-radius: var(--r-lg);
+  padding: clamp(12px, 2.4vw, 24px);
+  background: var(--brand-soft);
+}
+.loop__step { background: var(--c-0); }
+.loop__step:last-child { border-color: var(--brand); }
+.loop__top { display: grid; justify-items: start; }
+.loop__no {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+}
+.loop__arrow { color: var(--brand-deep); pointer-events: none; }
+@media (max-width: 900px) {
+  .loop__step { flex: none; }
+}
+
+#task .cards-3 { grid-template-columns: 1fr; gap: 0; }
+.feat {
+  grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr);
+  align-items: baseline;
+  padding: 18px 12px;
+  border-color: transparent;
+  border-bottom-color: var(--c-200);
+}
+.feat__kicker { color: var(--brand-deep); }
+@media (max-width: 560px) {
+  .feat { grid-template-columns: 1fr; }
+}
+
+.cap__title { display: grid; gap: 12px; }
+.cap__title::before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  border-radius: var(--r-pill);
+  background: var(--brand);
+}
+
+/* Growing · 利润目标与增长法则 */
+.law__item:first-child {
+  background: #e6f3e5;
+  border-color: var(--brand-line);
+}
+.law__item:first-child .law__title,
+.law__item:first-child strong { color: #225a32; }
+.law__flow {
+  background: #234d30;
+  border-color: #234d30;
+}
+.law__flow span, .law__flow .law__arrow { color: #fff; }
+
+/* 内容模块的鼠标反馈 */
+@media (hover: hover) and (pointer: fine) {
+  .product-page :is(.asset, .hold__item, .why__item, .mrow, .chain,
+    .loop__step, .feat, .cap, .law__item, .law__flow):hover {
+    border-color: var(--brand-deep);
+  }
+}
