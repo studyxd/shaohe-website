@@ -1315,3 +1315,25 @@
 @media (max-width: 650px) {
   .product-page .hold__item { grid-template-columns: 1fr; }
 }
+
+@font-face {
+  font-family: "Smart Summary Serif";
+  src: url("../fonts/noto-serif-sc-smart-summary.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+.product-page .closing--smart .closing__title {
+  font-family: "Smart Summary Serif", "Songti SC", "Noto Serif SC", "SimSun", serif;
+  font-size: clamp(23px, 2.25vw, 32px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .035em;
+  color: #20352e;
+}
+.closing--smart strong { font-weight: inherit; }
+.closing--smart .closing__desc {
+  font-size: var(--f-sm);
+  font-weight: 400;
+  letter-spacing: .025em;
+}
