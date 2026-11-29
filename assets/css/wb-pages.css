@@ -225,9 +225,14 @@
   accent-color: var(--brand-deep);
 }
 @media (min-width: 1100px) {
+  .product-page { --product-sidebar-space: 196px; }
   .product-page > main,
   .product-page > .recruit,
-  .product-page > .footer { padding-inline: calc(196px - var(--pad)); }
+  .product-page > .footer { padding-inline-start: var(--product-sidebar-space); }
+  .product-page .phero {
+    margin-inline-start: calc(-1 * var(--product-sidebar-space));
+    padding-inline: calc(var(--product-sidebar-space) - var(--pad));
+  }
 }
 @media (max-width: 1099px) {
   .product-page { --product-toc-height: 48px; }
@@ -282,7 +287,7 @@
   font-weight: 500;
 }
 .phero__title {
-  font-size: clamp(32px, 4.4vw, 60px);
+  font-size: clamp(27px, 3.4vw, 46px);
   line-height: 1.14;
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -292,7 +297,7 @@
 }
 .phero__title .l2 { display: block; color: var(--brand); }
 .phero__desc {
-  font-size: var(--f-lead);
+  font-size: clamp(14px, 1.25vw, 16px);
   line-height: 1.78;
   font-weight: 300;
   color: var(--c-500);
