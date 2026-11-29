@@ -1346,12 +1346,25 @@
   padding-block: clamp(24px, 4vw, 56px);
 }
 .product-page .closing__title {
-  font-size: min(34px, 5.3vw);
-  font-weight: 500;
-  letter-spacing: .035em;
-  line-height: 1.35;
-  white-space: nowrap;
-  color: var(--product-ink);
+  width: min(100%, var(--statement-width));
+  max-width: none;
+}
+.product-page .closing__title::before {
+  content: "";
+  display: block;
+  aspect-ratio: var(--statement-ratio);
+  background: var(--product-ink);
+  mask: var(--statement-image) center / contain no-repeat;
+}
+.closing__title--smart {
+  --statement-image: url("../img/smart-statement.webp");
+  --statement-width: 570px;
+  --statement-ratio: 1140 / 93;
+}
+.closing__title--growing {
+  --statement-image: url("../img/growing-statement.webp");
+  --statement-width: 640px;
+  --statement-ratio: 1280 / 93;
 }
 .product-page .closing__inner strong { font-weight: inherit; }
 .product-page .closing__desc {
