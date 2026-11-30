@@ -1151,7 +1151,7 @@
 
 #task .cards-3 { grid-template-columns: 1fr; gap: 0; }
 .feat {
-  grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr);
+  grid-template-columns: 7rem minmax(0, 1fr);
   align-items: baseline;
   padding: 18px 12px;
   border-color: transparent;
@@ -1337,6 +1337,10 @@
     grid-template-columns: minmax(220px, 1fr) minmax(0, 2.2fr);
     gap: clamp(28px, 4vw, 64px);
     align-items: start;
+  }
+  .product-page #task > .container {
+    grid-template-columns: minmax(220px, 23%) minmax(0, 1fr);
+    column-gap: clamp(24px, 2vw, 32px);
   }
   .product-page :is(#hold, #task, #method) .psec__head { margin-bottom: 0; }
 }
