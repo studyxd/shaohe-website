@@ -1024,85 +1024,10 @@
 .field__textarea::placeholder { color: var(--c-300); }
 .feedback-form { max-width: none; margin-inline: 0; }
 
-/* Growing · 巡检到回查 */
-.loop {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  border: 1px solid var(--c-200);
-  border-radius: var(--r-lg);
-}
-.loop__step {
-  grid-template-rows: auto 1fr auto;
-  gap: 16px;
-  padding: clamp(18px, 2.3vw, 32px);
-  border-color: transparent;
-  border-radius: 0;
-}
-.loop__step + .loop__step { border-inline-start-color: var(--c-200); }
-.loop__step:first-child { border-radius: var(--r-lg) 0 0 var(--r-lg); }
-.loop__step:last-child { border-radius: 0 var(--r-lg) var(--r-lg) 0; background: var(--brand-soft); }
-.loop__top { display: grid; justify-items: start; }
-.loop__no {
-  font-size: 24px;
-  line-height: 1;
-  color: var(--brand-deep);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-.loop__result {
-  border-top: 1px solid var(--brand-line);
-  padding-top: 12px;
-  color: var(--brand-deep);
-  font-size: var(--f-xs);
-  font-weight: 500;
-}
-@media (max-width: 900px) {
-  .loop { grid-template-columns: 1fr; }
-  .loop__step + .loop__step { border-inline-start-color: transparent; border-top-color: var(--c-200); }
-  .loop__step:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; }
-  .loop__step:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); }
-}
-
-#task .cards-3 { grid-template-columns: 1fr; gap: 0; }
-.feat {
-  grid-template-columns: 7rem minmax(0, 1fr);
-  align-items: baseline;
-  padding: 18px 12px;
-  border-color: transparent;
-  border-bottom-color: var(--c-200);
-}
-.feat__kicker { color: var(--brand-deep); }
-@media (max-width: 560px) {
-  .feat { grid-template-columns: 1fr; }
-}
-
-.cap__title { display: grid; gap: 12px; }
-.cap__title::before {
-  content: "";
-  width: 24px;
-  height: 3px;
-  border-radius: var(--r-pill);
-  background: var(--brand);
-}
-
-/* Growing · 利润目标与增长法则 */
-.law__item:first-child {
-  background: #e6f3e5;
-  border-color: var(--brand-line);
-}
-.law__item:first-child .law__title,
-.law__item:first-child strong { color: #225a32; }
-.law__flow {
-  background: #234d30;
-  border-color: #234d30;
-}
-.law__flow span, .law__flow .law__arrow { color: #fff; }
-
 /* 内容模块的鼠标反馈 */
 @media (hover: hover) and (pointer: fine) {
   .smart-page :is(.asset, .hold__item, .why__item, .mrow, .chain):hover,
-  .product-page :is(.loop__step, .feat, .cap, .law__item, .law__flow):hover {
+  .growing-page :is(.loop__step, .feat, .cap, .law__item, .law__flow):hover {
     border-color: var(--brand-deep);
   }
 }
@@ -1284,21 +1209,21 @@
   font-weight: inherit;
 }
 
-/* Smart · 首屏与收尾 */
-.smart-page .phero {
+/* 产品页首屏与收尾 */
+:is(.smart-page, .growing-page) .phero {
   padding-top: calc(var(--nav-h) + clamp(52px, 4.6vw, 76px));
 }
-.smart-page .phero__brand {
+:is(.smart-page, .growing-page) .phero__brand {
   display: grid;
   gap: 4px;
   justify-items: center;
 }
-.smart-page .phero__title {
+:is(.smart-page, .growing-page) .phero__title {
   font-size: clamp(32px, 4.4vw, 60px);
 }
 .smart-page .phero__title strong,
 .smart-page .closing__inner strong { font-weight: inherit; }
-.smart-page .phero__desc {
+:is(.smart-page, .growing-page) .phero__desc {
   max-width: 36em;
   font-size: var(--f-lead);
 }
