@@ -1342,6 +1342,10 @@
     grid-template-columns: minmax(220px, 23%) minmax(0, 1fr);
     column-gap: clamp(24px, 2vw, 32px);
   }
+  .product-page #method > .container {
+    grid-template-columns: minmax(235px, 26%) minmax(0, 1fr);
+    column-gap: clamp(24px, 2vw, 32px);
+  }
   .product-page :is(#hold, #task, #method) .psec__head { margin-bottom: 0; }
 }
 @media (max-width: 650px) {
