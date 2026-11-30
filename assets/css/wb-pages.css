@@ -1092,7 +1092,7 @@
   line-height: 1.35;
   text-wrap: balance;
 }
-.product-page .keep-together { white-space: nowrap; }
+:is(.product-page, .growing-page) .keep-together { white-space: nowrap; }
 .product-page .recruit__title {
   font-size: clamp(22px, 2.2vw, 30px);
   text-wrap: balance;
