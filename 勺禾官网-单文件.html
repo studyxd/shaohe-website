@@ -796,17 +796,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   gap: 10px;
   padding-bottom: 20px;
 }
-.prod__num {
-  font-size: var(--f-mini);
-  font-weight: 500;
-  color: var(--c-400);
-  letter-spacing: 0.08em;
-}
-.prod__name-sm {
-  font-size: var(--f-sm);
-  font-weight: 500;
-  color: var(--c-900);
-}
 .prod__tag {
   margin-left: auto;
   font-size: var(--f-mini);
@@ -841,11 +830,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--c-900);
 }
 .prod__desc {
-  font-size: var(--f-sm);
-  line-height: 1.75;
-  font-weight: 300;
-  color: var(--c-500);
-  max-width: 24em;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--c-700);
 }
 
 /* 底部 */
@@ -1704,8 +1692,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
         
         <a class="prod" href="#/smart" data-accent="jade" data-reveal style="--d:160ms">
           <div class="prod__top">
-            <span class="prod__num">01</span>
-            <span class="prod__name-sm">勺禾Smart</span>
             <span class="prod__tag">企业级 AI 中台基座</span>
           </div>
           <div class="prod__mid">
@@ -1720,7 +1706,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     <circle cx="30" cy="86" r="3" fill="#1aa887" opacity=".25"/>
   </svg></div>
             <h2 class="prod__title">勺禾Smart</h2>
-            <p class="prod__desc">助力连锁餐饮将AI资产主权牢牢掌握在自己手中。</p>
+            <p class="prod__desc">连锁餐饮的 AI 心脏<br>助力餐企掌握 AI 主权</p>
           </div>
           <div class="prod__foot">
             <span class="prod__go">进入产品页
@@ -1731,8 +1717,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
         </a>
         <a class="prod" href="#/growing" data-accent="olive" data-reveal style="--d:230ms">
           <div class="prod__top">
-            <span class="prod__num">02</span>
-            <span class="prod__name-sm">勺禾Growing</span>
             <span class="prod__tag">外卖增长专家</span>
           </div>
           <div class="prod__mid">
@@ -1746,7 +1730,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     <circle cx="70" cy="26" r="3.5" fill="#4fae63" opacity=".4"/>
   </svg></div>
             <h2 class="prod__title">勺禾Growing</h2>
-            <p class="prod__desc">把总部的决策，变成每家店的动作；再用每家店的结果，迭代总部的决策</p>
+            <p class="prod__desc">AI外卖增长引擎<br>打造外卖利润增长闭环模型</p>
           </div>
           <div class="prod__foot">
             <span class="prod__go">进入产品页

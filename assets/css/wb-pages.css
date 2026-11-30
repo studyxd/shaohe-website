@@ -86,17 +86,6 @@
   gap: 10px;
   padding-bottom: 20px;
 }
-.prod__num {
-  font-size: var(--f-mini);
-  font-weight: 500;
-  color: var(--c-400);
-  letter-spacing: 0.08em;
-}
-.prod__name-sm {
-  font-size: var(--f-sm);
-  font-weight: 500;
-  color: var(--c-900);
-}
 .prod__tag {
   margin-left: auto;
   font-size: var(--f-mini);
@@ -132,11 +121,10 @@
   color: var(--c-900);
 }
 .prod__desc {
-  font-size: var(--f-sm);
-  line-height: 1.75;
-  font-weight: 300;
-  color: var(--c-500);
-  max-width: 24em;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--c-700);
 }
 
 /* 底部 */
