@@ -1795,6 +1795,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   max-width: 100%;
   object-fit: contain;
 }
+.closing__desc--statement {
+  max-width: 100%;
+  font-size: clamp(17px, 2vw, 26px);
+  font-weight: 550;
+  letter-spacing: .04em;
+  color: #263b33;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.closing__desc--statement::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 0 auto 13px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--brand-deep), var(--brand));
+}
+.closing__desc--statement .closing__emphasis {
+  color: var(--brand-deep);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.closing__desc--statement .closing__emphasis :is(strong, .em) {
+  color: inherit;
+  font-weight: inherit;
+}
 </style>
 </head>
 <body data-palette="champagne" data-theme="home" data-accent="jade">
@@ -2015,7 +2042,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div></section><section class="closing"><div class="container">
     <div class="closing__inner">
       <h2 class="closing__title" data-reveal>让<em class="em">AI</em>能力<em class="em">成为真正</em>企业资产</h2>
-      <p class="closing__desc" data-reveal style="--d:50ms">助力中国餐饮企业掌握<em class="em">AI</em>时代数字主权</p>
+      <p class="closing__desc closing__desc--statement" data-reveal style="--d:50ms">助力中国餐饮企业掌握<span class="closing__emphasis"><em class="em">AI</em>时代数字主权</span></p>
       <div class="closing__actions" data-reveal style="--d:100ms">
         <a class="btn btn--md" href="#/growing">进入 勺禾Growing</a>
         <a class="btn btn--md btn--outline" href="#/">返回首页</a>
@@ -2145,7 +2172,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div></section><section class="closing"><div class="container">
     <div class="closing__inner">
       <h2 class="closing__title" data-reveal>让AI能力真正成为品牌增长资产</h2>
-      <p class="closing__desc" data-reveal style="--d:50ms">助力中国餐饮企业，握住AI时代的增长主权</p>
+      <p class="closing__desc closing__desc--statement" data-reveal style="--d:50ms">助力中国餐饮企业，握住<span class="closing__emphasis">AI时代的增长主权</span></p>
       <div class="closing__actions" data-reveal style="--d:100ms">
         <a class="btn btn--md" href="#/smart">进入 勺禾Smart</a>
         <a class="btn btn--md btn--outline" href="#/">返回首页</a>
