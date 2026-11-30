@@ -1379,8 +1379,15 @@
   --statement-ratio: 1224 / 90;
 }
 .product-page .closing__inner strong { font-weight: inherit; }
+@font-face {
+  font-family: "Product Closing Serif";
+  src: url("../fonts/product-closing-serif.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
 .closing__desc--statement {
   max-width: 100%;
+  font-family: "Product Closing Serif", "Songti SC", "Noto Serif SC", "SimSun", serif;
   font-size: clamp(17px, 2vw, 26px);
   font-weight: 550;
   letter-spacing: .04em;
