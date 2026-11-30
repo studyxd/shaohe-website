@@ -182,6 +182,7 @@
     if (!toc) return;
     const links = $(".product-toc__links", toc);
     const progress = $(".product-toc__progress", toc);
+    const footer = $(".footer");
     const sections = $$("a", links).map((link) => ({
       link, section: document.getElementById(link.hash.slice(1))
     }));
@@ -190,8 +191,11 @@
     let frame = 0;
     const update = () => {
       frame = 0;
+      const tocBottom = toc.getBoundingClientRect().bottom;
+      toc.toggleAttribute("data-near-footer",
+        Boolean(footer && footer.getBoundingClientRect().top <= tocBottom + 12));
       const headerBottom = Math.max($(".nav").getBoundingClientRect().bottom,
-        compact.matches ? toc.getBoundingClientRect().bottom : 0);
+        compact.matches ? tocBottom : 0);
       const threshold = headerBottom + Math.min(80, window.innerHeight * 0.12);
       const next = sections.findLast(({ section }) => section.getBoundingClientRect().top <= threshold) || sections[0];
       if (next !== current) {
@@ -213,6 +217,9 @@
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", schedule);
     addEventListener("load", schedule);
+    if (footer && "ResizeObserver" in window) {
+      new ResizeObserver(schedule).observe(document.body);
+    }
     update();
   };
 

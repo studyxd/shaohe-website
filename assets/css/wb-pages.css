@@ -206,6 +206,7 @@
   border-radius: var(--r-lg);
   background: var(--c-0);
 }
+.product-toc[data-near-footer] { visibility: hidden; }
 .product-toc__heading {
   margin: 4px 8px 8px;
   color: var(--c-900);
