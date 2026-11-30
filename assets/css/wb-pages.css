@@ -1104,10 +1104,6 @@
 .product-page .loop__step { grid-template-rows: auto 1fr; }
 .expert-name {
   color: var(--c-700);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--brand-deep) 42%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: .23em;
   white-space: nowrap;
 }
 
