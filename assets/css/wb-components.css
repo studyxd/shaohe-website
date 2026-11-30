@@ -40,12 +40,10 @@
   flex: none;
 }
 .logo img {
-  width: 26px;
+  width: auto;
   height: 26px;
   object-fit: contain;
-  transition: transform var(--t-base) var(--ease);
 }
-.logo:hover img { transform: rotate(-6deg); }
 
 /* 链接 */
 .nav__links {
@@ -315,7 +313,7 @@
   color: var(--c-0);
   letter-spacing: 0.01em;
 }
-.footer__logo img { width: 26px; height: 26px; object-fit: contain; }
+.footer__logo img { width: auto; height: 29px; object-fit: contain; }
 .footer__desc {
   font-size: var(--f-xs);
   line-height: 1.75;
