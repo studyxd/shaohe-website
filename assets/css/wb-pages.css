@@ -1024,92 +1024,6 @@
 .field__textarea::placeholder { color: var(--c-300); }
 .feedback-form { max-width: none; margin-inline: 0; }
 
-/* Smart · 资产总览、落地步骤与核心优势 */
-.assets .asset:first-child {
-  background: var(--brand-soft);
-  border-color: var(--brand-line);
-}
-@media (min-width: 901px) {
-  .assets { grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr)); }
-}
-.asset__kicker { color: var(--brand-deep); font-weight: 500; }
-
-.hold { grid-template-columns: 1fr; gap: 0; }
-.hold__item {
-  grid-template-columns: 2.5rem minmax(9rem, 1fr) minmax(0, 2fr);
-  align-items: baseline;
-  gap: 12px;
-  padding: 18px 12px;
-  border: 1px solid transparent;
-  border-bottom-color: var(--c-200);
-}
-.hold__num { font-size: var(--f-sm); color: var(--brand-deep); }
-@media (max-width: 650px) {
-  .hold__item { grid-template-columns: 2rem minmax(0, 1fr); }
-  .hold__body { grid-column: 2; }
-}
-
-.why__item { border-top: 3px solid var(--brand-line); }
-.why__item:last-child { background: var(--brand-soft); }
-.why__item:last-child .tag { background: var(--c-0); }
-
-/* Smart · 专家目录 */
-.matrix__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 24px;
-  padding: 0 0 24px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--brand-line);
-}
-.matrix__title {
-  margin-block: 8px 12px;
-  color: var(--c-900);
-  font-size: clamp(26px, 3vw, 42px);
-  line-height: 1.18;
-  font-weight: 500;
-}
-.matrix__head p { max-width: 32em; font-size: var(--f-sm); }
-.matrix__count {
-  display: grid;
-  gap: 4px;
-  padding-inline-start: clamp(18px, 4vw, 56px);
-  border-inline-start: 1px solid var(--brand-line);
-  color: var(--brand-deep);
-}
-.matrix__count em {
-  color: inherit;
-  font-size: clamp(48px, 6vw, 84px);
-  line-height: 0.93;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.06em;
-}
-.matrix { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-.mrow {
-  grid-column: span 2;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  align-content: start;
-  padding: clamp(14px, 2vw, 24px);
-}
-.mrow:nth-child(-n+2) { grid-column: span 3; background: var(--brand-soft); border-color: var(--brand-line); }
-.mrow__cat { justify-content: space-between; }
-.mrow__cat i { color: var(--brand-deep); }
-.mrow__colon, .mtag-sep { display: none; }
-.mtag { max-width: 100%; white-space: normal; }
-.mrow:nth-child(-n+2) .mtag { background: var(--c-0); }
-@media (max-width: 620px) {
-  .matrix__head { grid-template-columns: 1fr; gap: 18px; }
-  .matrix__count { grid-auto-flow: column; justify-content: start; align-items: end; gap: 12px; }
-  .matrix { grid-template-columns: 1fr; }
-  .mrow, .mrow:nth-child(-n+2) { grid-column: auto; }
-}
-
-.chains { gap: 16px; }
-.chain { border-inline-start: 4px solid var(--brand-line); }
-.chain__no { color: var(--brand-deep); }
-
 /* Growing · 巡检到回查 */
 .loop {
   display: grid;
@@ -1187,8 +1101,8 @@
 
 /* 内容模块的鼠标反馈 */
 @media (hover: hover) and (pointer: fine) {
-  .product-page :is(.asset, .hold__item, .why__item, .mrow, .chain,
-    .loop__step, .feat, .cap, .law__item, .law__flow):hover {
+  .smart-page :is(.asset, .hold__item, .why__item, .mrow, .chain):hover,
+  .product-page :is(.loop__step, .feat, .cap, .law__item, .law__flow):hover {
     border-color: var(--brand-deep);
   }
 }
@@ -1198,7 +1112,6 @@
   --f-h4: 16px;
   --product-ink: #24354e;
   --product-rule: #e2e9e4;
-  --product-surface: #f7faf7;
   --product-gold: #b49a66;
 }
 .product-page .phero {
@@ -1263,16 +1176,7 @@
   font-size: var(--f-sm);
   font-weight: 400;
 }
-.product-page .expert-heading {
-  color: var(--brand-deep);
-  font-size: var(--f-sm);
-  font-weight: 600;
-}
-.product-page .mrow__cat { font-size: var(--f-h4); }
-.product-page .hold__item { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-.product-page .hold__body { grid-column: auto; }
 .product-page .loop__step { grid-template-rows: auto 1fr; }
-.expert-list { font-size: var(--f-sm); line-height: 1.8; }
 .expert-name {
   color: var(--c-700);
   text-decoration: underline;
@@ -1281,29 +1185,6 @@
   text-underline-offset: .23em;
   white-space: nowrap;
 }
-
-.product-page #matrix > .container > .psec__head {
-  background: var(--product-surface);
-  border-radius: var(--r-lg) var(--r-lg) 0 0;
-  border: 1px solid var(--product-rule);
-  border-bottom: 0;
-  margin-bottom: 0;
-  padding: clamp(18px, 3vw, 36px);
-}
-.product-page .matrix {
-  background: var(--product-surface);
-  border: 1px solid var(--product-rule);
-  border-top: 0;
-  border-radius: 0 0 var(--r-lg) var(--r-lg);
-  gap: 12px;
-  padding: 0 clamp(18px, 3vw, 36px) clamp(18px, 3vw, 36px);
-}
-.product-page .mrow { background: var(--c-0); }
-.product-page .mrow:nth-child(-n+2) {
-  background: var(--brand-soft);
-  border-color: var(--brand-line);
-}
-.product-page .chain { border-inline-start-width: 1px; }
 
 .psec--featured .psec__title::before {
   content: "";
@@ -1333,24 +1214,13 @@
   }
 }
 @media (min-width: 1280px) {
-  .product-page :is(#hold, #task, #method) > .container {
+  .product-page #task > .container {
     display: grid;
-    grid-template-columns: minmax(220px, 1fr) minmax(0, 2.2fr);
-    gap: clamp(28px, 4vw, 64px);
+    grid-template-columns: minmax(220px, 23%) minmax(0, 1fr);
+    gap: clamp(24px, 2vw, 32px);
     align-items: start;
   }
-  .product-page #task > .container {
-    grid-template-columns: minmax(220px, 23%) minmax(0, 1fr);
-    column-gap: clamp(24px, 2vw, 32px);
-  }
-  .product-page #method > .container {
-    grid-template-columns: minmax(235px, 26%) minmax(0, 1fr);
-    column-gap: clamp(24px, 2vw, 32px);
-  }
-  .product-page :is(#hold, #task, #method) .psec__head { margin-bottom: 0; }
-}
-@media (max-width: 650px) {
-  .product-page .hold__item { grid-template-columns: 1fr; }
+  .product-page #task .psec__head { margin-bottom: 0; }
 }
 
 .product-page .closing__inner {
@@ -1413,3 +1283,23 @@
   color: inherit;
   font-weight: inherit;
 }
+
+/* Smart · 首屏与收尾 */
+.smart-page .phero {
+  padding-top: calc(var(--nav-h) + clamp(52px, 4.6vw, 76px));
+}
+.smart-page .phero__brand {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+.smart-page .phero__title {
+  font-size: clamp(32px, 4.4vw, 60px);
+}
+.smart-page .phero__title strong,
+.smart-page .closing__inner strong { font-weight: inherit; }
+.smart-page .phero__desc {
+  max-width: 36em;
+  font-size: var(--f-lead);
+}
+.smart-page .mrow__cat strong > i { margin-inline-start: .4em; }
