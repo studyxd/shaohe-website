@@ -101,19 +101,12 @@
 }
 .prod__mid { align-self: center; }
 .prod__title {
-  font-size: clamp(23px, 2.85vw, 36px);
-  line-height: 1.35;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.5;
+  text-wrap: balance;
   font-weight: 600;
   letter-spacing: -.025em;
   color: #172b24;
-}
-.prod__title span {
-  display: inline-block;
-  margin-top: 6px;
-  font-size: clamp(16px, 1.65vw, 21px);
-  font-weight: 400;
-  letter-spacing: normal;
-  color: #455a50;
 }
 .prod__foot {
   display: flex;
