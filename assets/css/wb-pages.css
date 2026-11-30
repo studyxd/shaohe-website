@@ -56,112 +56,109 @@
   margin-bottom: var(--sec);
 }
 
-/* 单张产品卡 */
+/* 首页产品卡片 */
 .prod {
+  --card-surface: #eff7f4;
+  --card-line: #d1e5dc;
+  --card-accent: #005f4b;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  gap: 0;
-  padding: 28px;
-  min-height: 380px;
-  border-radius: var(--r-lg);
-  background: linear-gradient(155deg, var(--brand-soft), var(--c-0) 72%);
-  border: 1px solid color-mix(in srgb, var(--brand-deep) 34%, var(--c-200));
-  box-shadow: 0 5px 18px rgba(24, 57, 43, .07);
-  transition: border-color var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
+  gap: clamp(20px, 2.6vw, 34px);
+  padding: clamp(22px, 3vw, 42px);
+  border: 1px solid var(--card-line);
+  border-radius: 20px;
+  background: var(--card-surface);
+}
+.prod[data-accent="olive"] {
+  --card-surface: #f4f7eb;
+  --card-line: #dce6d0;
+  --card-accent: #34612c;
 }
 .prod:focus-visible {
-  outline: 2px solid var(--brand-deep);
+  outline: 2px solid var(--card-accent);
   outline-offset: 4px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .prod:hover {
-    border-color: var(--brand-deep);
-    box-shadow: 0 8px 24px rgba(24, 57, 43, .13);
-  }
+  .prod:hover { border-color: var(--card-accent); }
 }
 
-.prod__top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: 20px;
+.prod__logo {
+  width: auto;
+  height: 29px;
+  object-fit: contain;
 }
-.prod__tag {
-  margin-left: auto;
-  font-size: var(--f-mini);
-  color: var(--c-700);
-  background: var(--brand-soft);
-  padding: 4px 10px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--c-200);
-}
-
-/* 中部：插画 + 标题 */
 .prod__mid {
   display: grid;
-  align-content: end;
-  gap: 12px;
-  padding-block: 20px;
-  position: relative;
+  align-content: start;
+  gap: 10px;
 }
-.prod__art {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: clamp(110px, 12vw, 150px);
-  height: clamp(110px, 12vw, 150px);
-  pointer-events: none;
-}
-.prod__art svg { width: 100%; height: 100%; }
 .prod__title {
-  font-size: clamp(24px, 2.4vw, 32px);
-  line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--c-900);
+  font-size: clamp(26px, 3vw, 39px);
+  line-height: 1.23;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  color: #172b24;
 }
 .prod__desc {
-  font-size: clamp(17px, 1.6vw, 20px);
-  line-height: 1.55;
-  font-weight: 500;
-  color: var(--c-700);
+  max-width: 30em;
+  font-size: clamp(14px, 1.25vw, 16px);
+  line-height: 1.75;
+  font-weight: 400;
+  color: #455a50;
+  text-wrap: pretty;
 }
-
-/* 底部 */
+.prod__features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 7px;
+  margin-top: 10px;
+  color: var(--card-accent);
+  font-size: var(--f-xs);
+  font-weight: 600;
+}
+.prod__features li { white-space: nowrap; }
+.prod__features li + li {
+  margin-inline-start: clamp(8px, 1.2vw, 16px);
+  padding-inline-start: clamp(8px, 1.2vw, 16px);
+  border-inline-start: 1px solid var(--card-line);
+}
 .prod__foot {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding-top: 18px;
-  border-top: 1px solid var(--c-100);
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--card-line);
+  padding-top: 14px;
+  color: var(--card-accent);
+  font-size: var(--f-sm);
+  font-weight: 600;
 }
-.prod__go {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 12px;
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--brand-deep) 75%, #000);
-  font-size: var(--f-xs);
-  font-weight: 500;
+.prod__arrow {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--card-line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .55);
+  font-size: 17px;
+  line-height: 1;
+}
+.prod:is(:hover, :focus-visible) .prod__arrow {
+  border-color: var(--card-accent);
+  background: var(--card-accent);
   color: #fff;
-  white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .prod__go svg { transition: transform var(--t-base) var(--ease); }
-  .prod:hover .prod__go svg,
-  .prod:focus-visible .prod__go svg { transform: translateX(3px); }
+  .prod { transition: border-color var(--t-base) var(--ease); }
+  .prod__arrow {
+    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+      border-color var(--t-fast) var(--ease);
+  }
 }
-.prod__meta { margin-left: auto; font-size: var(--f-mini); color: var(--c-400); }
-
-@media (max-width: 900px) {
+@media (max-width: 760px) {
   .home__grid { grid-template-columns: 1fr; gap: 16px; }
-  .prod { min-height: 0; padding: 24px; }
-  .prod__art { width: 96px; height: 96px; opacity: 0.9; }
-}
-@media (max-width: 560px) {
-  .prod__art { display: none; }
-  .prod__meta { display: none; }
 }
 
 /* =========================================================================
@@ -1199,11 +1196,6 @@
   width: auto;
   height: clamp(42px, 5.8vw, 76px);
   max-width: 100%;
-  object-fit: contain;
-}
-.prod__title img {
-  width: auto;
-  height: clamp(27px, 2.6vw, 34px);
   object-fit: contain;
 }
 .product-page main > :is(.psec, .closing) { padding-top: clamp(60px, 8vw, 116px); }
