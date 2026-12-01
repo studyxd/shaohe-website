@@ -1068,6 +1068,33 @@
   max-width: 100%;
   object-fit: contain;
 }
+
+/* 分界位于原 Logo 的中英文间隙，英文沿用页面主题色。 */
+@supports (mask-image: none) and (clip-path: inset(0)) {
+  @media (forced-colors: none) {
+    .smart-page .phero__wordmark {
+      --wordmark-image: url("../img/smart-logo.png?v=brand-green-1");
+      --wordmark-split: 55.4%;
+    }
+    .growing-page .phero__wordmark {
+      --wordmark-image: url("../img/growing-logo.png?v=brand-green-1");
+      --wordmark-split: 47.6%;
+    }
+    :is(.smart-page, .growing-page) .phero__wordmark img {
+      clip-path: inset(0 calc(100% - var(--wordmark-split)) 0 0);
+    }
+    :is(.smart-page, .growing-page) .phero__wordmark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--brand);
+      mask: var(--wordmark-image) center / contain no-repeat;
+      clip-path: inset(0 0 0 var(--wordmark-split));
+      pointer-events: none;
+    }
+  }
+}
+
 .product-page main > :is(.psec, .closing) { padding-top: clamp(60px, 8vw, 116px); }
 .product-page main > .psec:nth-child(2) { padding-top: clamp(24px, 3vw, 44px); }
 .product-page main > :is(.psec, .closing) > .container {
